@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NegociaMaster - Sistema de Estudio Inteligente</title>
+  <!-- Google Fonts: Outfit (headings) e Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Archivos de Estilos -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-dark-sleek">
+  
+  <!-- CAPA DIFUMINADA PARA CERRAR EL MENÚ EN MÓVILES -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+  
+  <div class="app-container">
+    
+    <!-- BARRA LATERAL (SIDEBAR) -->
+    <aside class="sidebar" id="app-sidebar">
+      <button class="mobile-menu-close" id="menu-close" aria-label="Cerrar menú">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="sidebar-header">
+        <div class="logo">
+          <i class="fa-solid fa-handshake-angle logo-icon"></i>
+          <span class="logo-text">Negocia<span>Master</span></span>
+        </div>
+      </div>
+      
+      <!-- PERFIL DEL ESTUDIANTE -->
+      <div class="student-profile">
+        <div class="avatar-container">
+          <div class="avatar-ring"></div>
+          <img src="https://api.dicebear.com/7.x/bottts-neutral/svg?seed=Negociador" alt="Avatar" class="avatar">
+        </div>
+        <div class="profile-info">
+          <h4 class="profile-name">Estudiante de Leyes</h4>
+          <span class="profile-rank" id="profile-rank">Mediador Novato</span>
+        </div>
+        <div class="xp-bar-container">
+          <div class="xp-labels">
+            <span>Nivel <span id="profile-level">1</span></span>
+            <span id="profile-xp-text">0 / 100 XP</span>
+          </div>
+          <div class="xp-progress-bg">
+            <div class="xp-progress-fill" id="profile-xp-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- MENÚ DE NAVEGACIÓN -->
+      <nav class="sidebar-nav">
+        <ul>
+          <li>
+            <a href="#" class="nav-link active" data-target="dashboard">
+              <i class="fa-solid fa-chart-line"></i>
+              <span>Dashboard de Inicio</span>
+            </a>
+          </li>
+          <li class="nav-section-title">Contenido de Estudio</li>
+          <li>
+            <a href="#" class="nav-link" data-target="naturaleza">
+              <i class="fa-solid fa-network-wired"></i>
+              <span>1. Naturaleza</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-target="planificacion">
+              <i class="fa-solid fa-list-check"></i>
+              <span>2. Planificación</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-target="estrategias">
+              <i class="fa-solid fa-chess-knight"></i>
+              <span>3. Estrategias Ganar-Ganar</span>
+            </a>
+          </li>
+          <li class="nav-section-title">Entrenamiento Activo</li>
+          <li>
+            <a href="#" class="nav-link" data-target="flashcards">
+              <i class="fa-solid fa-clone"></i>
+              <span>Flashcards de Repetición</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-target="quiz">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <span>Quiz Arena</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-target="simulador">
+              <i class="fa-solid fa-gamepad"></i>
+              <span>Simulador de Casos</span>
+            </a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" data-target="pomodoro">
+              <i class="fa-solid fa-stopwatch"></i>
+              <span>Enfoque Pomodoro</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+      
+      <!-- CONFIGURACIÓN DE TEMA -->
+      <div class="theme-selector-container">
+        <label for="theme-select"><i class="fa-solid fa-palette"></i> Tema Visual</label>
+        <select id="theme-select" class="theme-dropdown">
+          <option value="theme-dark-sleek">Modo Oscuro Sleek</option>
+          <option value="theme-cyberpunk">Cyberpunk Neon</option>
+          <option value="theme-emerald">Verde Esmeralda</option>
+          <option value="theme-royal-blue">Azul Real Premium</option>
+          <option value="theme-warm-sepia">Sepia Acogedor</option>
+        </select>
+      </div>
+    </aside>
+    
+    <!-- PANEL PRINCIPAL (MAIN CONTAINER) -->
+    <main class="main-content">
+      
+      <!-- BARRA SUPERIOR DE ESTADO -->
+      <header class="top-bar">
+        <button class="mobile-menu-toggle" id="menu-toggle" aria-label="Abrir menú">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <div class="page-title-container">
+          <h1 id="current-page-title">Dashboard de Inicio</h1>
+        </div>
+        
+        <div class="top-bar-stats">
+          <div class="stat-badge streak-badge" title="Racha de estudio diario">
+            <i class="fa-solid fa-fire text-orange"></i>
+            <span>Racha: <strong id="streak-days">1</strong> día(s)</span>
+          </div>
+          <div class="stat-badge xp-badge" title="Puntos de Experiencia Totales">
+            <i class="fa-solid fa-gem text-yellow"></i>
+            <span><strong id="total-xp-counter">0</strong> XP</span>
+          </div>
+          <div class="time-display" id="live-time">
+            2026-05-20 12:00:00
+          </div>
+        </div>
+      </header>
+      
+      <!-- SECCIÓN DE CONTENIDO DINÁMICO -->
+      <section class="content-body" id="dynamic-content">
+        <!-- El contenido se inyecta dinámicamente mediante app.js -->
+        <div class="loading-spinner">
+          <i class="fa-solid fa-circle-notch fa-spin"></i> Cargando material de estudio...
+        </div>
+      </section>
+      
+    </main>
+    
+  </div>
+
+  <!-- Carga de Base de Datos primero, luego la lógica del cliente -->
+  <script src="study_data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
